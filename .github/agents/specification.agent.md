@@ -14,11 +14,13 @@ Follow [the spec rules](../instructions/specs.instructions.md). Before you write
 
 Then create `docs/functional/proposedspecs/<change-name>/` with:
 
-- `proposal.md`: front matter `status: draft` and `owner`, the work item link, why, scope, out of
+- `proposal.md`: front matter `status: draft`, `owner` and `workItem` (URL), then why, scope, out of
   scope and open questions.
-- `delta.md`: `## Added`, `## Modified` (Before/After), `## Removed` against the current spec. New
-  criteria continue the AC numbering and are marked `(proposed)`. For a new feature, write the full
-  spec instead of a delta.
+- `delta.md`: `# Delta: <spec-name>` and `## Added`, `## Modified` (Before/After), `## Removed`, in
+  that order, against the current spec. New criteria continue the AC numbering and are marked
+  `(proposed)`. For a new feature, write the full spec from `specs/_template.md` instead of a delta.
+
+Run `scripts/check-specs.ps1` when you're done.
 
 Put every uncertainty under Open questions instead of guessing. Write in business language. Only the
 analyst sets `status: validated`.

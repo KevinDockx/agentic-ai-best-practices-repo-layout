@@ -1,9 +1,12 @@
 ---
+id: OI
 status: implemented
 owner: Functional analyst
 ---
 
 # Partner order intake
+
+## Purpose
 
 Partners (installers, DIY chains, webshops) send orders to Contoso Technical Supplies. Order intake
 checks each order, passes valid orders to the ERP and tells the partner whether the order was

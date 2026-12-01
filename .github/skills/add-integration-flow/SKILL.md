@@ -30,7 +30,7 @@ Rules live in the scoped instructions; this is the order of work. Representative
    `infra/modules/roles.bicep`; new app settings in `main.bicep` and
    `local.settings.example.json`. Event subscriptions get a dead-letter destination.
 9. **Docs.** Promote the proposal delta into the spec (keep AC IDs, drop `(proposed)`), update
-   `docs/functional/specs/README.md`, the
+   `docs/functional/specs/README.md` (a new spec starts from `specs/_template.md`), the
    [architecture overview](../../../docs/technical/architecture/overview.md) and, if a function name
    is new, the queries in `.github/skills/investigate-azure-issue/queries/`. Delete the proposal
    folder and its plan in `docs/technical/plans/`.

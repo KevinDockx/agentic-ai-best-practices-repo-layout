@@ -1,6 +1,7 @@
 ---
 status: draft
 owner: Functional analyst
+workItem: https://github.com/KevinDockx/agentic-ai-best-practices-repo-layout/issues/2
 ---
 
 # Proposal: order amendments
