@@ -34,7 +34,7 @@ PIM activation itself happens in the portal or through the ARM REST API. There's
 
 ## GitHub has its own boundaries
 
-The Copilot cloud agent works on a branch and opens a pull request. It can't mark its own pull request ready for review, can't approve it, and can't merge it. Workflows on its pull requests don't run until someone clicks "Approve and run workflows". Combine that with branch protection on `main` (required reviews, required checks from [ci.yml](../.github/workflows/ci.yml)) and an agent's change can't reach `main` without a human.
+The Copilot cloud agent works on a branch and opens a pull request. It can't mark its own pull request ready for review, can't approve it, and can't merge it. By default, workflows on its pull requests don't run until someone clicks "Approve and run workflows". Combine that with branch protection on `main` (required reviews, required checks from [ci.yml](../.github/workflows/ci.yml)) and an agent's change can't reach `main` without a human.
 
 The cloud agent runs in a cloud sandbox by default on paid plans, or on GitHub Actions, or in a custom environment. [.github/workflows/copilot-setup-steps.yml](../.github/workflows/copilot-setup-steps.yml) only applies to Actions-based sessions: it installs .NET 10 and restores packages, with `contents: read` and actions pinned to a commit SHA. Its internet access goes through a firewall that's restrictive by default. You can open it up, but every domain you add is one more place your code can be sent.
 
