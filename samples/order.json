@@ -1,0 +1,16 @@
+{
+  "partnerId": "acme-installers",
+  "partnerOrderRef": "PO-2026-0412",
+  "type": "New",
+  "lines": [
+    { "sku": "HTG-RAD-600x1000", "quantity": 6 },
+    { "sku": "SAN-PIPE-PEX-16", "quantity": 120 }
+  ],
+  "deliveryAddress": {
+    "street": "Rue de la Loi 155",
+    "city": "Brussels",
+    "postalCode": "1040",
+    "country": "BE"
+  },
+  "requestedDeliveryDate": "2027-01-15"
+}

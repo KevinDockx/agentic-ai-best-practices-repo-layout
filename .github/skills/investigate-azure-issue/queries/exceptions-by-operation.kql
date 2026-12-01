@@ -1,0 +1,8 @@
+// Exceptions grouped by function and type, last 24 hours.
+AppExceptions
+| where TimeGenerated > ago(24h)
+| where OperationName in ("ReceiveOrder", "ProcessBatchFile", "ForwardOrder", "NotifyPartner")
+| summarize Count = count(), First = min(TimeGenerated), Last = max(TimeGenerated),
+    SampleMessage = take_any(OuterMessage), SampleOperationId = take_any(OperationId)
+    by OperationName, ExceptionType, InnermostMessage
+| order by Count desc

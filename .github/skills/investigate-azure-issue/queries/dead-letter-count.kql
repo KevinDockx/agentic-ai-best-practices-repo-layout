@@ -1,0 +1,9 @@
+// Dead-lettered messages in the Service Bus namespace, hourly, last 3 days.
+// Needs a diagnostic setting on the namespace that sends AllMetrics to the workspace.
+// AzureMetrics has no entity dimension: the orders queue is the only queue in the namespace.
+AzureMetrics
+| where TimeGenerated > ago(3d)
+| where ResourceProvider == "MICROSOFT.SERVICEBUS"
+| where MetricName == "DeadletteredMessages"
+| summarize DeadLettered = max(Maximum) by Resource, bin(TimeGenerated, 1h)
+| order by TimeGenerated desc

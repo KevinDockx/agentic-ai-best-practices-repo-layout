@@ -1,0 +1,17 @@
+// All telemetry for one partner order, last 7 days.
+// The order reference shows up in Service Bus trigger details (session and message id),
+// exception messages and Event Grid subjects. Set the reference below.
+let orderRef = "PO-2026-0412";
+let operations =
+    union AppTraces, AppExceptions
+    | where TimeGenerated > ago(7d)
+    | where Message has orderRef or OuterMessage has orderRef
+        or tostring(Properties) has orderRef
+    | distinct OperationId;
+union AppRequests, AppTraces, AppExceptions
+| where TimeGenerated > ago(7d)
+| where OperationId in (operations)
+| project TimeGenerated, OperationId, OperationName, Type,
+    Result = coalesce(ResultCode, ExceptionType, tostring(SeverityLevel)),
+    Detail = coalesce(Message, OuterMessage, Name)
+| order by TimeGenerated asc

@@ -1,0 +1,12 @@
+---
+applyTo: "src/**/*.cs,tests/**/*.cs"
+---
+- File-scoped namespaces. Nullable is on and warnings are errors (`Directory.Build.props`).
+- Max line length 108. When a signature or call doesn't fit, put each parameter on its own line.
+- Records for data, primary constructors for injected dependencies.
+- Serialize with `OrderJson.Options`, never with ad hoc `JsonSerializerOptions`.
+- Get the date from an injected `TimeProvider`, never `DateTime.Now` or `DateTime.UtcNow`.
+- `CancellationToken` is the last parameter and is passed through to every async call.
+- `Contoso.OrderIntake.Core` has no Azure SDK references. Azure code goes in the Functions project.
+- Comments explain why, not what. Link a spec AC ID or ADR when that's the why.
+- Background: [codebase overview](../../docs/technical/codebase/overview.md).

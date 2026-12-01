@@ -1,0 +1,6 @@
+partnerOrderRef,type,sku,quantity,street,city,postalCode,country,requestedDeliveryDate
+PO-2026-0501,New,HTG-RAD-600x1000,6,Rue de la Loi 155,Brussels,1040,BE,2027-01-15
+PO-2026-0501,New,SAN-PIPE-PEX-16,120,Rue de la Loi 155,Brussels,1040,BE,2027-01-15
+PO-2026-0502,New,ELC-CBL-3G25,10,Keizersgracht 100,Amsterdam,1015,NL,2027-01-18
+PO-2026-0503,New,HTG-VLV-TRV-15,24,12 Rue de Rivoli,Paris,75001,fr,2027-01-20
+PO-2026-0504,Cancel,HTG-RAD-600x1000,2,Rue de la Loi 155,Brussels,1040,BE,2027-01-15

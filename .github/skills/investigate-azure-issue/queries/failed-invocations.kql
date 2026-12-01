@@ -1,0 +1,9 @@
+// Failed invocations per function, last 24 hours.
+AppRequests
+| where TimeGenerated > ago(24h)
+| where OperationName in ("ReceiveOrder", "ProcessBatchFile", "ForwardOrder", "NotifyPartner")
+| summarize Total = count(), Failed = countif(Success == false),
+    LastFailure = maxif(TimeGenerated, Success == false)
+    by OperationName, ResultCode
+| where Failed > 0
+| order by Failed desc

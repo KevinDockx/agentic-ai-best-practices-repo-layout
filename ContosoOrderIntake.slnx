@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Contoso.OrderIntake.Core/Contoso.OrderIntake.Core.csproj" />
+    <Project Path="src/Contoso.OrderIntake.Functions/Contoso.OrderIntake.Functions.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Contoso.OrderIntake.Tests/Contoso.OrderIntake.Tests.csproj" />
+  </Folder>
+</Solution>

@@ -1,0 +1,9 @@
+// Event Grid delivery failures for the order events topic and the batch system topic, last 24 hours.
+// Needs a diagnostic setting on both topics that sends AllMetrics to the workspace.
+AzureMetrics
+| where TimeGenerated > ago(24h)
+| where ResourceProvider == "MICROSOFT.EVENTGRID"
+| where MetricName in ("DeliveryAttemptFailCount", "DeadLetteredCount", "DroppedEventCount")
+| summarize Total = sum(Total) by Resource, MetricName, bin(TimeGenerated, 1h)
+| where Total > 0
+| order by TimeGenerated desc

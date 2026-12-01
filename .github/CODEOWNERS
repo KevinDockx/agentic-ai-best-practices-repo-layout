@@ -1,0 +1,21 @@
+# @KevinDockx is a placeholder for the real teams (analysts, platform, leads).
+
+# Default: lead developers
+*                        @KevinDockx
+
+# Functional docs: analysts and product owner
+/docs/functional/        @KevinDockx
+
+# Technical docs and ADRs: architects
+/docs/technical/         @KevinDockx
+
+# Infrastructure and pipelines: platform team
+/infra/                  @KevinDockx
+/.github/workflows/      @KevinDockx
+
+# Agent context: whoever maintains the team's AI setup
+/AGENTS.md               @KevinDockx
+/REVIEW.md               @KevinDockx
+/.github/instructions/   @KevinDockx
+/.github/agents/         @KevinDockx
+/.github/skills/         @KevinDockx
