@@ -39,6 +39,7 @@ You can't keep up with everything. Nobody can, and I'm not going to pretend I do
 - **Let checks carry the hard rules.** [scripts/check-specs.ps1](../scripts/check-specs.ps1) works the same no matter which agent, model, or IDE you use. Prose instructions get interpreted differently by different tools. Scripts don't.
 - **Don't build on the framework of the week.** I wrote about this in [the page on spec structure](03-spec-structure-and-checks.md), and it applies to agent tooling in general.
 - **Review your AI files now and then.** Put a recurring reminder somewhere, once a quarter or so, to read [AGENTS.md](../AGENTS.md), the instruction files, and the agent definitions with fresh eyes. You'll find rules that no longer apply, and maybe features you can now use that didn't exist when you wrote them.
+- **Pin and review community customizations.** Skills and agents from collections such as Awesome Copilot aren't verified for your project. Read them before adding them, adapt them to your rules, keep the source and commit in [the third-party notice](../THIRD-PARTY-NOTICES.md), and review upstream changes before updating.
 
 ## A last word
 

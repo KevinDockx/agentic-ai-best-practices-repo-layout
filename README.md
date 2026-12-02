@@ -22,8 +22,9 @@ There's one design rule you'll see coming back everywhere: Event Grid carries fa
 | [AGENTS.md](AGENTS.md) | The always-loaded map for agents: where things live, how to build and test |
 | [.github/copilot-instructions.md](.github/copilot-instructions.md) | A short pointer to AGENTS.md, for tools that look here first |
 | [.github/instructions/](.github/instructions/) | Scoped rules for C#, Functions, Bicep, specs, and tests, each with an `applyTo` glob |
-| [.github/agents/](.github/agents/) | Custom agents: a code reviewer, a security reviewer, an Azure investigator, and a specification agent |
-| [.github/skills/](.github/skills/) | Procedures the agent loads when a task needs them, like [investigating an Azure issue](.github/skills/investigate-azure-issue/SKILL.md) |
+| [.github/agents/](.github/agents/) | Custom agents for code review, security, Azure investigation, specifications, and focused Bicep changes |
+| [.github/skills/](.github/skills/) | Project procedures and adapted community skills for Azure investigation, integration work, C# async, xUnit, and Bicep preflight |
+| [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) | Pinned sources, adaptation notes, and licence terms for community customizations |
 | [REVIEW.md](REVIEW.md) | The review checklist, used by Copilot code review on github.com and by the code reviewer agent |
 | [docs/functional/](docs/functional/README.md) | What the system does, in business language: glossary, business rules, specs, and proposals |
 | [docs/technical/](docs/technical/README.md) | How it's built: architecture, ADRs, codebase notes, security, operations, plans |
