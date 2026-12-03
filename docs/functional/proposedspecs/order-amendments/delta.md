@@ -17,12 +17,13 @@ Against [order-intake.md](../../specs/order-intake.md). Part of the
 ## Modified
 
 - OI-AC-05
-  - Before: Messages for the same partner order are processed in order (session id =
-    partnerId:partnerOrderRef) and duplicates are ignored (message id).
-  - After: Messages for the same partner order, including its amendments, are processed in order
-    (session id = partnerId:partnerOrderRef) and duplicates are ignored (message id). Each amendment
-    of an order counts as a separate message, so a second amendment isn't ignored as a duplicate of
-    the first.
+  - Before: Messages about the same partner order (the order and its cancellation) are handled in
+    the order they were received. An order or cancellation that's received again within 10 minutes
+    is handled only once.
+  - After: Messages about the same partner order (the order, its amendments and its cancellation)
+    are handled in the order they were received. An order, amendment or cancellation that's
+    received again within 10 minutes is handled only once. Each amendment counts as a separate
+    message, so a second amendment isn't ignored as a duplicate of the first.
 - Out of scope
   - Before: Changing an order after it was sent.
   - After: Partial amendments, and amending a cancelled or rejected order.

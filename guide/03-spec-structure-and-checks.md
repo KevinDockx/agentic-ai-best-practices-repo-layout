@@ -27,7 +27,7 @@ Have a look at [scripts/check-specs.ps1](../scripts/check-specs.ps1). It's plain
 - every ID that's mentioned somewhere also exists;
 - a spec with status `validated` or `implemented` has no items left under `Open questions`.
 
-For every proposal, it checks that the delta points to an existing spec, that added criteria use new IDs, and that modified or removed criteria actually exist. Every failure comes with a file and a line number, like `order-intake.md:51 duplicate criterion OI-AC-03`.
+For every proposal, it checks that the delta points to an existing spec, that added criteria use new IDs, and that modified or removed criteria actually exist. Every failure comes with a file and a line number, like `order-intake.md:64 duplicate criterion OI-AC-03`.
 
 Then it scans every C# file under `tests/` for `Trait("AC", "...")` attributes, and compares both lists:
 
@@ -69,6 +69,32 @@ What I've done here is pick a small, strict format that I own: front matter, fiv
 I also didn't switch to Gherkin or a YAML spec format. Those parse even better, but they're harder for analysts to write, and they're one more choice you're stuck with. For specs like these, strict Markdown plus a script gets you most of that benefit.
 
 If you do want to use a framework, I'd still keep your checks independent of it. The checks are what catch a missing test or a renumbered criterion, and they keep doing that if you drop the framework later. The template is mostly a convenience for whoever writes the spec.
+
+## What the research says about format
+
+I wanted to know whether "the model doesn't care much" holds up, or whether it's just my impression. There isn't a lot of research yet, most of it is from 2026 and still a preprint, and models change faster than papers get published. So read this as the state of things today, not as the final word. But the studies I found point in the same direction:
+
+- **Framework format barely changed correctness.** A controlled comparison of Spec Kit, OpenSpec and traceSDD on two models reached a 100% test pass rate in every condition. Forcing per-line requirement citations made output less consistent between runs, but let a script catch most injected hallucinations. That's a benefit for checks, not for the code itself. ([Panda, 2026](https://arxiv.org/abs/2606.30689))
+- **Code-like structure helped far more than how behavior was phrased.** Interfaces, types and module boundaries written as code lifted pass rates a lot more than behavior written in EARS or as extra tests. Overly detailed contracts lowered pass rates again, especially for smaller models. ([Skeleton Coding](https://arxiv.org/abs/2610.38214))
+- **More context isn't automatically better.** Context files like `AGENTS.md` didn't generally improve task success, and they raised inference cost by over 20%. Agents did follow the instructions in them well; repository overviews didn't help. That's why this repository's `AGENTS.md` is a short map with rules that aren't obvious from the code. ([Evaluating AGENTS.md](https://arxiv.org/abs/2602.11988))
+- **Ambiguity is the real problem.** On an underspecified variant of SWE-bench, models struggled to tell an underspecified task from a complete one. When they did ask targeted clarifying questions, results improved. ([Ambig-SWE](https://arxiv.org/abs/2502.13069))
+- **Much of the evidence comes from tool makers.** A field study of practitioners and over 470,000 spec files found that people report more reliable agents with specs, but also higher planning and review costs, and that the evidence doesn't show whether elaborate templates beat simpler specs. ([SDD as prescribed and as practiced](https://arxiv.org/abs/2608.25202))
+
+My reading: writing a spec helps mostly because it forces the questions to be answered before an agent starts guessing. The template doesn't do that. The person who writes the spec, and the person who reviews it, do.
+
+## When a reviewer finds gaps
+
+I asked an agent to review [order-intake.md](../docs/functional/specs/order-intake.md). Its verdict: keep the format, don't switch to EARS or Gherkin; the gaps are in the content. Which time zone does "today" use? What happens when the ERP stays down? Which cancellations are valid? Can a partner reuse an order reference? Good questions, all of them.
+
+It also drafted a revised spec, and that draft would never have passed `check-specs.ps1`. It replaced the front matter, kept status `implemented` with seven open questions, added criteria without tests, and reused IDs that the order amendments proposal already claims. Worse, it described behavior that isn't built, like rejecting an order when the ERP stays down. An implemented spec that describes things the code doesn't do is exactly what this layout tries to avoid.
+
+So the review led to three changes:
+
+- The spec now describes what's built, more precisely: UTC for "today", one invalid line rejects the whole order, the 10-minute duplicate window, what happens when the ERP or a callback keeps failing.
+- Everything nobody decided yet went into a draft proposal, [order intake clarifications](../docs/functional/proposedspecs/order-intake-clarifications/proposal.md), with open questions for the functional analyst and a work item.
+- The review also found that the order API's function key isn't a partner identity. That's a security decision, so it's a known gap in [security.md](../docs/technical/quality/security.md) with its own issue.
+
+That's the pattern I'd recommend for any agent review of a spec: use its questions, don't merge its answers. An agent can find the gaps, but deciding how the business wants them filled is the analyst's job.
 
 ## A few practical tips
 

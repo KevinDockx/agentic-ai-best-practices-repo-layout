@@ -32,6 +32,7 @@ Defined in `infra/modules/roles.bicep`, each scoped to one resource.
 ## Input
 
 - Partners call `ReceiveOrder` with a function key (`AuthorizationLevel.Function`). The route `partnerId` must match the body.
+  That check catches mistakes, but it isn't partner authentication: see known gaps below.
 - Every channel runs `OrderValidator` before queueing. Batch files are only accepted from
   `partner-batches/<partnerId>/*.csv`, enforced by the event subscription filter and `BlobSubject`.
 - Callback URLs come from configuration per partner, never from the event or request, so nobody can
@@ -42,3 +43,12 @@ Defined in `infra/modules/roles.bicep`, each scoped to one resource.
 Delivery addresses can identify a person. They're in queue messages, dead letters, batch blobs and
 can show up in exception messages. Logs only carry partner ids, order references and counts.
 Callbacks and events don't carry addresses. Telemetry is kept 30 days.
+
+## Known gaps
+
+- **No per-partner identity on the order API.** The function key belongs to the function app, not
+  to one partner. Anyone holding it can send an order for any `partnerId`, which breaks BR-02. Fix
+  before production: a key per partner through API Management, or Entra ID client credentials per
+  partner with the `partnerId` taken from the token. Tracked in
+  [#4](https://github.com/KevinDockx/agentic-ai-best-practices-repo-layout/issues/4). Don't
+  present the route check as authentication.
